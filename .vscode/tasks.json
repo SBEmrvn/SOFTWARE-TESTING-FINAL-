@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start database",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File \"${workspaceFolder}/scripts/start-db.ps1\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend (API)",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "dependsOn": "Start database",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend (web)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Run OreConnect",
+      "dependsOn": ["Backend (API)", "Frontend (web)"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run tests",
+      "type": "shell",
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest -v",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "dependsOn": "Start database",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
