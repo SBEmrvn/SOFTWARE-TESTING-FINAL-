@@ -53,8 +53,11 @@ def dashboard(db: Session = Depends(get_db), _: User = Depends(require_roles(Rol
             AnalysisReport.status == ReportStatus.APPROVED, AnalysisReport.revoked.is_(False))) or 0,
         revoked_reports=db.scalar(select(func.count()).select_from(AnalysisReport).where(
             AnalysisReport.revoked.is_(True))) or 0,
-        active_listings=db.scalar(select(func.count()).select_from(Listing).where(
-            Listing.status == ListingStatus.PUBLISHED)) or 0,
+        # DEF-01: count only listings buyers can actually see (published AND backed by a valid, unrevoked report).
+        active_listings=db.scalar(select(func.count()).select_from(Listing)
+                                  .join(AnalysisReport, Listing.report_id == AnalysisReport.id).where(
+            Listing.status == ListingStatus.PUBLISHED, AnalysisReport.status == ReportStatus.APPROVED,
+            AnalysisReport.revoked.is_(False))) or 0,
         pending_users=db.scalar(select(func.count()).select_from(User).where(
             User.status == AccountStatus.PENDING)) or 0,
         devices=db.scalars(select(Device).order_by(Device.name)).all(),

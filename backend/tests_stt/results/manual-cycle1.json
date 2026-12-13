@@ -1,0 +1,65 @@
+﻿{
+    "run":  "manual-cycle1",
+    "finished_utc":  "2026-12-13T12:30:00+00:00",
+    "build":  "2b54997",
+    "environment":  "Windows 11 Pro; API on 127.0.0.1:8000 (database oreconnect_systest); web client on localhost:5173 (Vite); in-app Chromium browser pane, Chrome 158.0.8127.108, Edge 159.0.4402.55",
+    "results":  [
+                    {
+                        "id":  "ST-01",
+                        "test":  "Main workflow through the web UI (all five roles)",
+                        "status":  "PASS",
+                        "actual":  "Technician registered OC-2026-000001 and entered Sn 71.5 %, Fe 2.1 %, Si 4 %; AI suggested Cassiterite (tin ore) 81.3 % labelled AI-assisted; submitted (Under Review). Manager approved: report OCR-2026-EJNMXULU with QR code. Company created and published a listing linked to it. Buyer found it with filters cassiterite + grade \u003e= 70, opened the listing and its report, sent an enquiry. Logged out, /verify/OCR-2026-EJNMXULU showed Valid. Company saw the enquiry with the buyer\u0027s name and email. Same sample ID, mineral and report number on every page.",
+                        "evidence":  "Evidence/manual/EV-ST-01-1 .. EV-ST-01-8"
+                    },
+                    {
+                        "id":  "IT-09",
+                        "test":  "React client \u003c-\u003e API: token handling and validation messages",
+                        "status":  "PASS",
+                        "actual":  "Forged token placed in sessionStorage, page reloaded: client called the API, got 401, cleared the token and returned to /login. Invalid XRF row (element Xq, -3) submitted from the sample page: both server messages shown in a red box (\u0027Row 1: \u0027Xq\u0027 is not a known element\u0027, \u0027Row 1: concentration must not be negative\u0027); nothing saved.",
+                        "evidence":  "Evidence/manual/EV-IT-09-1_server-422-messages-shown.jpg"
+                    },
+                    {
+                        "id":  "IT-10",
+                        "test":  "API \u003c-\u003e database unavailable",
+                        "status":  "FAIL",
+                        "actual":  "Before: GET /api/samples 200. PostgreSQL stopped: the same request got no response within 20 s (client timeout); the API process stayed alive. After PostgreSQL restarted, the first request returned a bare 500 \u0027Internal Server Error\u0027 (log: OperationalError \u0027the database system is starting up\u0027); the next three requests returned 200 with the same 2 samples.",
+                        "evidence":  "API log (preview logs) and console output recorded in Evidence/manual/IT-10-outage-log.txt",
+                        "defect":  "DEF-05"
+                    },
+                    {
+                        "id":  "ST-09",
+                        "test":  "Usability session with a first-time user",
+                        "status":  "NOT RUN",
+                        "actual":  "Not run: the plan requires a classmate who has not seen OreConnect; no participant was available during this test cycle. Partial substitute: the UI walkthrough in ST-01 and the accessibility checks in ST-14 found messages clear and labelled; this is not a usability result and is reported as a limitation."
+                    },
+                    {
+                        "id":  "ST-13",
+                        "test":  "Compatibility: browsers and phone width",
+                        "status":  "FAIL",
+                        "actual":  "Chrome 158 and Edge 159 (headless) rendered login and verify pages correctly; the in-app Chromium browser ran the full ST-01 workflow. At 375 px width, /samples, /reports, /reports/1, /verify and /login fit (content width 375 px), but /samples/1 measured 416 px: the \u0027Report history\u0027 table overflows and the page scrolls sideways. Firefox: BLOCKED (not installed). Android phone and Safari: BLOCKED (no device); 375 px was checked with device emulation instead.",
+                        "evidence":  "Evidence/manual/EV-ST-13-chrome-*.png, EV-ST-13-edge-*.png, EV-DEF-04-1_sample-page-overflows-375px.jpg",
+                        "defect":  "DEF-04"
+                    },
+                    {
+                        "id":  "ST-14",
+                        "test":  "Accessibility: keyboard use and automated audit",
+                        "status":  "PASS",
+                        "actual":  "Keyboard only: Tab order on /login is brand, Verify a report, Log in, email, password; typed both fields and pressed Enter: signed in to /samples. Lighthouse 12.3 accessibility score 100 on /login, /verify/OCR-2026-EJNMXULU and /signup. Signed-in pages cannot be audited by the Lighthouse CLI (token is held in sessionStorage), so axe-core 4.10.2 (the engine Lighthouse uses) was run in the signed-in browser with WCAG 2 A/AA rules: 0 violations on /samples (20 rules passed), /samples/1 (27), /market (21), /market/1 (28).",
+                        "evidence":  "Evidence/manual/EV-ST-14-lighthouse-*.report.html / .report.json"
+                    },
+                    {
+                        "id":  "ST-15b",
+                        "test":  "Recovery after an API-side database restart (restart part of ST-15)",
+                        "status":  "PASS",
+                        "actual":  "After PostgreSQL was restarted no saved data was lost (same 2 samples, report and listing present) and users could log in again. The single 500 response during start-up is recorded under IT-10 / DEF-05.",
+                        "evidence":  "Evidence/manual/IT-10-outage-log.txt"
+                    },
+                    {
+                        "id":  "ST-11",
+                        "test":  "Load: 20 concurrent buyers for 5 minutes",
+                        "status":  "PASS",
+                        "actual":  "Locust 2.32.6, 20 users (spawn 4/s), 5 min, API on 127.0.0.1:8100 with 1,000 published listings, same laptop. 2046 requests, 0 failures (0 %). p95: search 44 ms, open listing 35 ms, login 520 ms (bcrypt), all requests 45 ms; throughput 9.9 req/s.",
+                        "evidence":  "Evidence/manual/EV-ST-11-locust_stats.csv, EV-ST-11-locust-report.html"
+                    }
+                ]
+}

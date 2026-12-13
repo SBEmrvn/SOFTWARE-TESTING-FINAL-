@@ -1,0 +1,889 @@
+{
+  "run": "cycle1",
+  "finished_utc": "2026-12-13T12:07:59+00:00",
+  "build": "2b54997",
+  "results": [
+    {
+      "id": "FT-01",
+      "test": "test_FT_01_login_valid",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "HTTP 200; token issued=True; role=Buyer",
+      "message": "",
+      "seconds": 0.369
+    },
+    {
+      "id": "FT-02",
+      "test": "test_FT_02_login_wrong_password_and_unknown_email",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "wrong password: 401 'Incorrect email or password'; unknown email: 401 'Incorrect email or password'",
+      "message": "",
+      "seconds": 0.58
+    },
+    {
+      "id": "FT-03",
+      "test": "test_FT_03_login_malformed_or_missing",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "malformed email: 422; empty password: 422",
+      "message": "",
+      "seconds": 0.01
+    },
+    {
+      "id": "FT-04",
+      "test": "test_FT_04_signup_one_role_admin_refused",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "Buyer: 201 status=Pending role=Buyer; Administrator: 422",
+      "message": "",
+      "seconds": 0.3
+    },
+    {
+      "id": "FT-05",
+      "test": "test_FT_05_admin_creates_user",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "Lab Technician: 201 Active; 'Superuser': 422",
+      "message": "",
+      "seconds": 0.315
+    },
+    {
+      "id": "FT-06",
+      "test": "test_FT_06_role_matrix_denied",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "Buyer POST /api/samples -> 403; Mining Company GET /api/samples -> 403; Lab Manager POST /api/samples -> 403; Lab Technician GET /api/users -> 403; Lab Technician POST /api/devices -> 403; Buyer GET /api/dashboard -> 403; Lab Technician POST /api/reports/1/review -> 403; Buyer POST /api/listings -> 403; Mining Company GET /api/listings -> 403; Administrator GET /api/listings -> 403",
+      "message": "",
+      "seconds": 0.076
+    },
+    {
+      "id": "FT-07",
+      "test": "test_FT_07_no_token_or_forged",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "no token: 401; forged: 401",
+      "message": "",
+      "seconds": 0.012
+    },
+    {
+      "id": "FT-08",
+      "test": "test_FT_08_pending_then_approved",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "pending login: 403 'Your account is waiting for Administrator approval'; after approval: 200",
+      "message": "",
+      "seconds": 0.588
+    },
+    {
+      "id": "FT-09",
+      "test": "test_FT_09_suspend_and_self_suspend",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "next request: 401; login: 403; self-suspend: 400",
+      "message": "",
+      "seconds": 0.311
+    },
+    {
+      "id": "FT-10",
+      "test": "test_FT_10_role_change_applies",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "new role Lab Manager; technician-only POST /api/samples now 403",
+      "message": "",
+      "seconds": 0.016
+    },
+    {
+      "id": "FT-11",
+      "test": "test_FT_11_dashboard_counts",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "by status {'Received': 1, 'Analysed': 0, 'Under Review': 0, 'Approved': 1, 'Rejected': 0}; approved reports 1; active listings 0; devices ['XRF-01']",
+      "message": "",
+      "seconds": 1.63
+    },
+    {
+      "id": "FT-11b",
+      "test": "test_FT_11b_dashboard_active_listings_match_marketplace",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "FAIL",
+      "actual": "listings visible to buyers: 0; dashboard active listings: 1",
+      "message": "assert 1 == 0",
+      "seconds": 0.179
+    },
+    {
+      "id": "FT-12",
+      "test": "test_FT_12_register_sample",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "HTTP 201; stored client=Kivu Mining Ltd, location=Rutsiro, date=2026-10-01, weight=2.5, type=Ore concentrate, status=Received",
+      "message": "",
+      "seconds": 0.015
+    },
+    {
+      "id": "FT-13",
+      "test": "test_FT_13_invalid_sample_fields[empty-client]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "client_name='': HTTP 422; rows saved 0",
+      "message": "",
+      "seconds": 0.014
+    },
+    {
+      "id": "FT-13",
+      "test": "test_FT_13_invalid_sample_fields[weight-0]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "weight_kg=0: HTTP 422; rows saved 0",
+      "message": "",
+      "seconds": 0.013
+    },
+    {
+      "id": "FT-13",
+      "test": "test_FT_13_invalid_sample_fields[weight-neg]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "weight_kg=-3: HTTP 422; rows saved 0",
+      "message": "",
+      "seconds": 0.01
+    },
+    {
+      "id": "FT-13",
+      "test": "test_FT_13_invalid_sample_fields[weight-text]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "weight_kg='heavy': HTTP 422; rows saved 0",
+      "message": "",
+      "seconds": 0.014
+    },
+    {
+      "id": "FT-13",
+      "test": "test_FT_13_invalid_sample_fields[future-date]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "date_received='2999-01-01': HTTP 422; rows saved 0",
+      "message": "",
+      "seconds": 0.011
+    },
+    {
+      "id": "FT-13",
+      "test": "test_FT_13_invalid_sample_fields[weight-over-max]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "weight_kg=100000.1: HTTP 422; rows saved 0",
+      "message": "",
+      "seconds": 0.012
+    },
+    {
+      "id": "FT-13b",
+      "test": "test_FT_13b_weight_boundaries_accepted[min-0.001]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "weight 0.001: HTTP 201",
+      "message": "",
+      "seconds": 0.015
+    },
+    {
+      "id": "FT-13b",
+      "test": "test_FT_13b_weight_boundaries_accepted[max-100000]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "weight 100000: HTTP 201",
+      "message": "",
+      "seconds": 0.026
+    },
+    {
+      "id": "FT-14",
+      "test": "test_FT_14_unique_sample_ids",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "15 distinct of 15, first OC-2026-000001, last OC-2026-000015; client-sent code stored as OC-2026-000016",
+      "message": "",
+      "seconds": 0.272
+    },
+    {
+      "id": "FT-15",
+      "test": "test_FT_15_status_transitions",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "path Received -> Analysed -> Under Review -> Approved; second sample -> Rejected; submit without results 409; add results while Under Review 422",
+      "message": "",
+      "seconds": 0.434
+    },
+    {
+      "id": "FT-16",
+      "test": "test_FT_16_manual_entry_normalised",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "stored [{'element': 'Sn', 'concentration': 71.5, 'unit': '%'}]",
+      "message": "",
+      "seconds": 0.052
+    },
+    {
+      "id": "FT-16b",
+      "test": "test_FT_16b_ppm_above_one_million_rejected",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "FAIL",
+      "actual": "2,500,000 ppm: HTTP 201 saved",
+      "message": "assert 201 == 422\n +  where 201 = <Response [201 Created]>.status_code",
+      "seconds": 0.035
+    },
+    {
+      "id": "FT-17",
+      "test": "test_FT_17_import_csv_and_excel",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "CSV: 201 source=File import file=results.csv; XLSX: 201 source=File import",
+      "message": "",
+      "seconds": 0.085
+    },
+    {
+      "id": "FT-18",
+      "test": "test_FT_18_import_bad_files[txt]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "d.txt: HTTP 422 {'message': 'XRF data is not valid', 'errors': ['Only .csv and .xlsx files are supported']}",
+      "message": "",
+      "seconds": 0.025
+    },
+    {
+      "id": "FT-18",
+      "test": "test_FT_18_import_bad_files[empty]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "d.csv: HTTP 422 {'message': 'XRF data is not valid', 'errors': ['The file is empty']}",
+      "message": "",
+      "seconds": 0.021
+    },
+    {
+      "id": "FT-18",
+      "test": "test_FT_18_import_bad_files[wrong-header]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "d.csv: HTTP 422 {'message': 'XRF data is not valid', 'errors': ['Header row must contain the columns: element, concentration, unit']}",
+      "message": "",
+      "seconds": 0.021
+    },
+    {
+      "id": "FT-18",
+      "test": "test_FT_18_import_bad_files[corrupt-xlsx]",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "d.xlsx: HTTP 422 {'message': 'XRF data is not valid', 'errors': ['Could not read the Excel file']}",
+      "message": "",
+      "seconds": 0.022
+    },
+    {
+      "id": "FT-19",
+      "test": "test_FT_19_result_linked_to_one_sample",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "set linked to sample 1 (A=1); sample B sets 0; sample 9999 -> 404",
+      "message": "",
+      "seconds": 0.055
+    },
+    {
+      "id": "FT-20",
+      "test": "test_FT_20_mixed_rows_nothing_saved",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "HTTP 422; errors [\"Row 2: 'Zz' is not a known element\", 'Row 2: concentration must not be negative']; sets saved 0; status Received",
+      "message": "",
+      "seconds": 0.038
+    },
+    {
+      "id": "FT-21",
+      "test": "test_FT_21_ai_suggestion",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "suggested 'Cassiterite (tin ore)'; no results -> 409",
+      "message": "",
+      "seconds": 0.086
+    },
+    {
+      "id": "FT-22",
+      "test": "test_FT_22_confidence_shown",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "confidence 89.3%; candidates sum 100.0",
+      "message": "",
+      "seconds": 0.09
+    },
+    {
+      "id": "FT-23",
+      "test": "test_FT_23_anomaly_flags",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "anomalous ore flags ['RADIOACTIVE', 'TOXIC_ELEMENT', 'UNUSUAL_PATTERN']; typical ore flags none",
+      "message": "",
+      "seconds": 0.151
+    },
+    {
+      "id": "FT-24",
+      "test": "test_FT_24_ai_label_everywhere",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "report API 'AI-assisted'; sample AI list 'AI-assisted'; PDF contains AI-assisted=True",
+      "message": "",
+      "seconds": 0.218
+    },
+    {
+      "id": "FT-25",
+      "test": "test_FT_25_ai_never_approves_alone",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "no decision 422; override without mineral 422; technician 403; override with mineral 200 final='Cassiterite (high grade)'",
+      "message": "",
+      "seconds": 0.132
+    },
+    {
+      "id": "FT-26",
+      "test": "test_FT_26_register_device",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "key length 32; stored as bcrypt=True; key in later list=False; duplicate 409; manager 403",
+      "message": "",
+      "seconds": 0.081
+    },
+    {
+      "id": "FT-27",
+      "test": "test_FT_27_device_json_file_mqtt",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "JSON 201 source=Device; file 201 source=Device; MQTT {'ok': True, 'result_set_id': 3}; last data 2026-12-13 14:06:42.771117+02:00",
+      "message": "",
+      "seconds": 1.205
+    },
+    {
+      "id": "FT-28",
+      "test": "test_FT_28_unregistered_rejected",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "unregistered 401; wrong key 401; deactivated 401; result sets saved 0",
+      "message": "",
+      "seconds": 0.333
+    },
+    {
+      "id": "FT-29",
+      "test": "test_FT_29_review_queue_and_once",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "queue [1]; second review 409",
+      "message": "",
+      "seconds": 0.13
+    },
+    {
+      "id": "FT-30",
+      "test": "test_FT_30_reject_needs_comment",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "no comment 422; spaces 422; with comment -> Rejected 'Fe value looks wrong, re-run'; sample now Rejected",
+      "message": "",
+      "seconds": 0.138
+    },
+    {
+      "id": "FT-31",
+      "test": "test_FT_31_approval_number_qr_pdf",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "5 unique numbers; QR PNG b'\\x89PNG'; PDF contains {'OCR-2026-AQ4PAXZ5': True, 'AI-assisted': True, 'does not guarantee mineral purity': True, 'Sn': True}",
+      "message": "",
+      "seconds": 0.541
+    },
+    {
+      "id": "FT-32",
+      "test": "test_FT_32_public_verification",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "{'valid': 'Valid', 'revoked': 'Revoked', 'unknown': 'Not Found', 'lower case': 'Valid', 'SQL text': 'Not Found'}; QR decodes to http://localhost:5173/verify/OCR-2026-2PT2ARWH -> Valid (no login used)",
+      "message": "",
+      "seconds": 0.329
+    },
+    {
+      "id": "FT-33",
+      "test": "test_FT_33_listing_publish_rules",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "draft status Draft; publish without report 422; unapproved 422; other company's 422; revoked 422; approved -> Published",
+      "message": "",
+      "seconds": 0.649
+    },
+    {
+      "id": "FT-34",
+      "test": "test_FT_34_search_filters",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "{'all': [1, 2, 3], 'mineral': [1, 3], 'min_grade 65': [1], 'max_grade 35': [2], 'qty 10-50': [1], 'location rub': [2], 'combined': [3]}; grade 500 -> 422",
+      "message": "",
+      "seconds": 0.47
+    },
+    {
+      "id": "FT-35",
+      "test": "test_FT_35_buyer_views_report",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "report behind listing 200; its PDF 200; report not behind a listing 404",
+      "message": "",
+      "seconds": 0.29
+    },
+    {
+      "id": "FT-36",
+      "test": "test_FT_36_enquiries",
+      "file": "tests_stt/test_ft_functional.py",
+      "status": "PASS",
+      "actual": "sent 201; seller sees 1 with buyer email=True; 2-char message 422; on draft 404; other seller sees 0",
+      "message": "",
+      "seconds": 0.506
+    },
+    {
+      "id": "IT-01",
+      "test": "test_IT_01_transactions_and_constraints",
+      "file": "tests_stt/test_it_integration.py",
+      "status": "FAIL",
+      "actual": "valid row committed; weight -5 written directly to the database rejected=False; rows now [('OC-2026-900001', 2.5), ('OC-2026-900002', -5.0)]",
+      "message": "assert (False)",
+      "seconds": 0.019
+    },
+    {
+      "id": "IT-02",
+      "test": "test_IT_02_parallel_registrations",
+      "file": "tests_stt/test_it_integration.py",
+      "status": "PASS",
+      "actual": "20/20 created; 20 distinct IDs; e.g. ['OC-2026-000001', 'OC-2026-000002']",
+      "message": "",
+      "seconds": 2.111
+    },
+    {
+      "id": "IT-03",
+      "test": "test_IT_03_results_change_status",
+      "file": "tests_stt/test_it_integration.py",
+      "status": "PASS",
+      "actual": "result set 1 linked to sample 1; sample status in database: Analysed",
+      "message": "",
+      "seconds": 0.039
+    },
+    {
+      "id": "IT-04",
+      "test": "test_IT_04_ai_reads_latest_set",
+      "file": "tests_stt/test_it_integration.py",
+      "status": "PASS",
+      "actual": "latest result set 2; AI used set 2; suggestion 'Gold-bearing quartz'",
+      "message": "",
+      "seconds": 0.18
+    },
+    {
+      "id": "IT-05",
+      "test": "test_IT_05_gateway_shared_path",
+      "file": "tests_stt/test_it_integration.py",
+      "status": "PASS",
+      "actual": "rogue MQTT {'ok': False, 'error': 'Device is not registered or credentials are invalid'}; rogue HTTP 401; result sets 0->0; valid MQTT {'ok': True, 'result_set_id': 1}, saved source=Device",
+      "message": "",
+      "seconds": 0.619
+    },
+    {
+      "id": "IT-06",
+      "test": "test_IT_06_approval_number_qr_pdf",
+      "file": "tests_stt/test_it_integration.py",
+      "status": "PASS",
+      "actual": "stored number OCR-2026-2YTQRL36; QR decodes to http://localhost:5173/verify/OCR-2026-2YTQRL36; PDF has number=True, sample code=True",
+      "message": "",
+      "seconds": 0.242
+    },
+    {
+      "id": "IT-07",
+      "test": "test_IT_07_revocation_reaches_public_page",
+      "file": "tests_stt/test_it_integration.py",
+      "status": "PASS",
+      "actual": "verification before revoke: Valid; after: Revoked (same running app, no restart)",
+      "message": "",
+      "seconds": 0.16
+    },
+    {
+      "id": "IT-08",
+      "test": "test_IT_08_revocation_hides_listing",
+      "file": "tests_stt/test_it_integration.py",
+      "status": "PASS",
+      "actual": "buyer search before 1, after 0; buyer opens listing 404; re-publish 422",
+      "message": "",
+      "seconds": 0.222
+    },
+    {
+      "id": "ST-02",
+      "test": "test_ST_02_rejection_loop",
+      "file": "tests_stt/test_st_system.py",
+      "status": "PASS",
+      "actual": "first report Rejected ('Fe value looks wrong', number None); resubmitted report Approved number OCR-2026-PNUDSC3T",
+      "message": "",
+      "seconds": 0.225
+    },
+    {
+      "id": "ST-03",
+      "test": "test_ST_03_device_path",
+      "file": "tests_stt/test_st_system.py",
+      "status": "PASS",
+      "actual": "device ingest 201 source=Device; report Approved OCR-2026-BKQ79WEY; dashboard device active=True last data=2026-12-13T14:07:17.852412+02:00",
+      "message": "",
+      "seconds": 0.713
+    },
+    {
+      "id": "ST-04",
+      "test": "test_ST_04_revocation",
+      "file": "tests_stt/test_st_system.py",
+      "status": "PASS",
+      "actual": "verify page Revoked; listings visible to buyer 0",
+      "message": "",
+      "seconds": 0.195
+    },
+    {
+      "id": "ST-05",
+      "test": "test_ST_05_account_lifecycle",
+      "file": "tests_stt/test_st_system.py",
+      "status": "PASS",
+      "actual": "pending login 403; active login 200, uses marketplace 200; after suspension 401",
+      "message": "",
+      "seconds": 0.896
+    },
+    {
+      "id": "ST-06",
+      "test": "test_ST_06_access_control_sweep",
+      "file": "tests_stt/test_st_system.py",
+      "status": "PASS",
+      "actual": "210 calls over 35 endpoints x 6 identities; mismatches: none",
+      "message": "",
+      "seconds": 1.289
+    },
+    {
+      "id": "ST-07",
+      "test": "test_ST_07_input_and_data_protection",
+      "file": "tests_stt/test_st_system.py",
+      "status": "PASS",
+      "actual": "script text stored as plain text=True (JSON, not executed by API); SQL text search -> HTTP 200, 0 rows; 5/5 passwords bcrypt; device key hashed=True; X-Content-Type-Options=nosniff, X-Frame-Options=DENY",
+      "message": "",
+      "seconds": 0.321
+    },
+    {
+      "id": "ST-08",
+      "test": "test_ST_08_public_verification_privacy",
+      "file": "tests_stt/test_st_system.py",
+      "status": "PASS",
+      "actual": "50 random numbers -> 0 found; Valid response shows ['approved_on', 'laboratory', 'mineral', 'report_number', 'sample_code', 'sample_type', 'source_location', 'status']",
+      "message": "",
+      "seconds": 0.383
+    },
+    {
+      "id": "ST-10",
+      "test": "test_ST_10_response_times",
+      "file": "tests_stt/test_st_system.py",
+      "status": "PASS",
+      "actual": "5,000 samples / 1,000 listings, 50 iterations each, 1 user, same laptop: p95 seconds {'login': 0.288, 'sample list': 0.029, 'listing search': 0.019}; median {login: 0.284, sample list: 0.026, listing search: 0.016}; sample list returned 500 rows, search 50",
+      "message": "",
+      "seconds": 17.369
+    },
+    {
+      "id": "ST-12",
+      "test": "test_ST_12_large_import",
+      "file": "tests_stt/test_st_system.py",
+      "status": "PASS",
+      "actual": "200-row file answered in 0.01 s with HTTP 422; 180 row messages (duplicate elements) e.g. 'Row 21: element Sn appears more than once'",
+      "message": "",
+      "seconds": 0.027
+    },
+    {
+      "id": "ST-15",
+      "test": "test_ST_15_integrity_and_reliability",
+      "file": "tests_stt/test_st_system.py",
+      "status": "PASS",
+      "actual": "sample code, report number and mineral identical in API, database and PDF=True; workflow script passed 20/20 consecutive runs",
+      "message": "",
+      "seconds": 3.269
+    },
+    {
+      "id": "UT-01",
+      "test": "test_UT_01_valid_rows_accepted",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "3 measurements returned: Sn 71.5 %, Fe 2.1 %, Ta 3000.0 ppm",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-02",
+      "test": "test_UT_02_unknown_element_rejected",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "Row 1: 'Xq' is not a known element",
+      "message": "",
+      "seconds": 0.001
+    },
+    {
+      "id": "UT-03",
+      "test": "test_UT_03_invalid_concentrations_rejected[-1-must not be negative]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "-1: Row 1: concentration must not be negative",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-03",
+      "test": "test_UT_03_invalid_concentrations_rejected[abc-not a number]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "'abc': Row 1: concentration 'abc' is not a number",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-03",
+      "test": "test_UT_03_invalid_concentrations_rejected[NaN-not a number]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "'NaN': Row 1: concentration 'NaN' is not a number",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-03",
+      "test": "test_UT_03_invalid_concentrations_rejected[100.01-above 100%]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "100.01: Row 1: concentration above 100%",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-04",
+      "test": "test_UT_04_boundaries_accepted",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "0 ppm and 100 % accepted (2 rows)",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-05",
+      "test": "test_UT_05_empty_duplicate_missing",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "No XRF results were provided | Row 2: element Fe appears more than once | Row 1: missing unit",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-05b",
+      "test": "test_UT_05b_row_limit_boundary",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "201 rows: Too many rows (max 200)",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-06",
+      "test": "test_UT_06_parse_valid_csv_and_xlsx",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "CSV rows [{'element': 'Sn', 'concentration': '70.2', 'unit': '%'}, {'element': 'Fe', 'concentration': '1.1', 'unit': '%'}]; XLSX rows [{'element': 'W', 'concentration': 55, 'unit': '%'}, {'element': 'Mn', 'concentration': 8, 'unit': '%'}]",
+      "message": "",
+      "seconds": 0.017
+    },
+    {
+      "id": "UT-07",
+      "test": "test_UT_07_parse_bad_files[txt]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "data.txt: Only .csv and .xlsx files are supported",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-07",
+      "test": "test_UT_07_parse_bad_files[empty-csv]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "data.csv: The file is empty",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-07",
+      "test": "test_UT_07_parse_bad_files[wrong-header]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "data.csv: Header row must contain the columns: element, concentration, unit",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-07",
+      "test": "test_UT_07_parse_bad_files[corrupt-xlsx]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "data.xlsx: Could not read the Excel file",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-07",
+      "test": "test_UT_07_parse_bad_files[over-2MB]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "big.csv: File is larger than 2 MB",
+      "message": "",
+      "seconds": 0.0
+    },
+    {
+      "id": "UT-08",
+      "test": "test_UT_08_classifier_reference_minerals[composition0-Cassiterite (tin ore)]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "Cassiterite (tin ore) (81.3%)",
+      "message": "",
+      "seconds": 0.038
+    },
+    {
+      "id": "UT-08",
+      "test": "test_UT_08_classifier_reference_minerals[composition1-Coltan (columbite-tantalite)]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "Coltan (columbite-tantalite) (90.0%)",
+      "message": "",
+      "seconds": 0.024
+    },
+    {
+      "id": "UT-08",
+      "test": "test_UT_08_classifier_reference_minerals[composition2-Wolframite (tungsten ore)]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "Wolframite (tungsten ore) (94.0%)",
+      "message": "",
+      "seconds": 0.027
+    },
+    {
+      "id": "UT-08",
+      "test": "test_UT_08_classifier_reference_minerals[composition3-Hematite (iron ore)]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "Hematite (iron ore) (96.0%)",
+      "message": "",
+      "seconds": 0.026
+    },
+    {
+      "id": "UT-08",
+      "test": "test_UT_08_classifier_reference_minerals[composition4-Spodumene (lithium ore)]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "Spodumene (lithium ore) (99.3%)",
+      "message": "",
+      "seconds": 0.025
+    },
+    {
+      "id": "UT-08",
+      "test": "test_UT_08_classifier_reference_minerals[composition5-Beryl]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "Beryl (100.0%)",
+      "message": "",
+      "seconds": 0.026
+    },
+    {
+      "id": "UT-08",
+      "test": "test_UT_08_classifier_reference_minerals[composition6-Gold-bearing quartz]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "Gold-bearing quartz (89.3%)",
+      "message": "",
+      "seconds": 0.024
+    },
+    {
+      "id": "UT-09",
+      "test": "test_UT_09_confidence_range_and_label",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "confidence 81.3, label 'AI-assisted', probabilities sum 100.0",
+      "message": "",
+      "seconds": 0.024
+    },
+    {
+      "id": "UT-10",
+      "test": "test_UT_10_anomaly_flags[composition0-RADIOACTIVE]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "flags: ['RADIOACTIVE']",
+      "message": "",
+      "seconds": 0.024
+    },
+    {
+      "id": "UT-10",
+      "test": "test_UT_10_anomaly_flags[composition1-TOXIC_ELEMENT]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "flags: ['TOXIC_ELEMENT']",
+      "message": "",
+      "seconds": 0.024
+    },
+    {
+      "id": "UT-10",
+      "test": "test_UT_10_anomaly_flags[composition2-SUM_OVER_100]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "flags: ['SUM_OVER_100']",
+      "message": "",
+      "seconds": 0.024
+    },
+    {
+      "id": "UT-10",
+      "test": "test_UT_10_anomaly_flags[composition3-UNUSUAL_PATTERN]",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "flags: ['UNUSUAL_PATTERN', 'LOW_CONFIDENCE']",
+      "message": "",
+      "seconds": 0.024
+    },
+    {
+      "id": "UT-10b",
+      "test": "test_UT_10b_typical_ore_has_no_flags",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "flags: none",
+      "message": "",
+      "seconds": 0.025
+    },
+    {
+      "id": "UT-11",
+      "test": "test_UT_11_report_numbers_unique",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "50 distinct numbers, e.g. OCR-2026-2HC39VFD",
+      "message": "",
+      "seconds": 0.032
+    },
+    {
+      "id": "UT-12",
+      "test": "test_UT_12_password_hashing",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "correct=True, wrong=False, malformed hash=False; hash starts $2b$",
+      "message": "",
+      "seconds": 0.887
+    },
+    {
+      "id": "UT-13",
+      "test": "test_UT_13_require_roles",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "allowed=200, other role=403, suspended=401, bad token=401, expired token=401, no token=401",
+      "message": "",
+      "seconds": 0.067
+    },
+    {
+      "id": "UT-14",
+      "test": "test_UT_14_render_pdf",
+      "file": "tests_stt/test_ut_unit.py",
+      "status": "PASS",
+      "actual": "approved: 9343 bytes starting b'%PDF-'; no number: ValueError raised",
+      "message": "",
+      "seconds": 0.029
+    }
+  ]
+}

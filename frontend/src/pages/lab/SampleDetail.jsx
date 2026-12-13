@@ -101,6 +101,8 @@ export default function SampleDetail() {
       {reports.data?.length > 0 && (
         <div className="card">
           <h2>Report history</h2>
+          {/* DEF-04: scroll inside the card on narrow screens instead of widening the whole page */}
+          <div className="table-wrap">
           <table className="table">
             <thead><tr><th>Submitted</th><th>Status</th><th>Report number</th><th>Comment</th></tr></thead>
             <tbody>{reports.data.map((r) => (
@@ -113,6 +115,7 @@ export default function SampleDetail() {
               </tr>))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
     </section>

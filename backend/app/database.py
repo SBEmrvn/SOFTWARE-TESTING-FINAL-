@@ -12,6 +12,9 @@ def make_engine(url: str):
     kwargs = {"pool_pre_ping": True}
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
+    else:
+        # DEF-05: give up on an unreachable database after 5 s instead of leaving the request hanging.
+        kwargs["connect_args"] = {"connect_timeout": 5}
     return create_engine(url, **kwargs)
 
 

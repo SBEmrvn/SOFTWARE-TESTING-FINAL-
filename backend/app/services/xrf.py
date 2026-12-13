@@ -83,6 +83,9 @@ def validate_rows(rows: list[dict]) -> list[Measurement]:
             errors.append(f"Row {i}: unit '{unit_raw}' must be % or ppm")
         if conc is not None and unit == "%" and conc > 100:
             errors.append(f"Row {i}: concentration above 100%")
+        # DEF-02: 1,000,000 ppm = 100 %, so anything above it is as impossible as a percentage above 100.
+        if conc is not None and unit == "ppm" and conc > 1_000_000:
+            errors.append(f"Row {i}: concentration above 1,000,000 ppm (100%)")
         if element and element in seen:
             errors.append(f"Row {i}: element {element} appears more than once")
         if element:
