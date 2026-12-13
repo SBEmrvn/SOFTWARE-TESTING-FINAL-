@@ -5,3 +5,6 @@ __pycache__/
 frontend/node_modules/
 frontend/dist/
 *.pyc
+
+backend/tests_stt/results/dry-*.json
+.coverage
