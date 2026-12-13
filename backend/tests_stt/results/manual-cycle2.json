@@ -1,0 +1,40 @@
+{
+  "run": "manual-cycle2",
+  "finished_utc": "2026-12-13T13:05:00+00:00",
+  "build": "2051067",
+  "environment": "Windows 11 Pro; API on 127.0.0.1:8000 (database oreconnect_systest) restarted on build 2; web client on localhost:5173; load-test API on 127.0.0.1:8100 (database oreconnect_perf)",
+  "retests": [
+    {"id": "RET-DEF-01", "defect": "DEF-01", "test": "FT-11b re-run unchanged", "status": "PASS",
+     "actual": "listings visible to buyers: 0; dashboard active listings: 0", "evidence": "Evidence/cycle2-build2/junit-results.xml, console-log.txt"},
+    {"id": "RET-DEF-02", "defect": "DEF-02", "test": "FT-16b re-run unchanged + RT-07 boundary set", "status": "PASS",
+     "actual": "2,500,000 ppm: HTTP 422 'Row 1: concentration above 1,000,000 ppm (100%)'. RT-07: 999,999.9 ppm accepted, 1,000,000 ppm accepted, 1,000,000.1 ppm rejected.", "evidence": "Evidence/cycle2-build2/junit-results.xml"},
+    {"id": "RET-DEF-03", "defect": "DEF-03", "test": "IT-01 re-run + RT-08", "status": "FAIL",
+     "actual": "Defect deferred, no fix in build 2. IT-01: weight -5 written directly to the database rejected=False. RT-08: concentration -1 rejected=False; listing grade 150 rejected=False.", "evidence": "Evidence/cycle2-build2/console-log.txt"},
+    {"id": "RET-DEF-04", "defect": "DEF-04", "test": "ST-13 375 px check of /samples/1 repeated", "status": "PASS",
+     "actual": "At 375 px the page content width is 375 px (was 416 px); no sideways scrolling; the Report history table scrolls inside its own card.", "evidence": "Evidence/cycle2-build2/manual/EV-RET-DEF-04-1_history-table-scrolls-inside-card-375px.jpg"},
+    {"id": "RET-DEF-05a", "defect": "DEF-05", "test": "IT-10 repeated (database stopped while the API runs)", "status": "PASS",
+     "actual": "Before: 200 in 0.1 s. Database stopped: HTTP 500 'Internal Server Error' after 10.2 s (build 1: no response within 20 s); no stack trace sent to the client; API process alive. After restart: 200 in 0.6 s with the same data. Meets the IT-10 expected result in the test plan.",
+     "evidence": "Evidence/cycle2-build2/manual/IT-10-retest-console.txt (attempt 1 invalid: harness error, see IT-10-retest-attempt1-INVALID-harness-error.txt)"},
+    {"id": "RET-DEF-05b", "defect": "DEF-05", "test": "RT-09 (clear 503 message) and RT-10 (connection timeout)", "status": "FAIL",
+     "actual": "RT-10 PASS: connection to an unresponsive server gave up after 5.1 s. RT-09 FAIL: with the database unavailable the API returns plain-text 500 'Internal Server Error' instead of a 503 with an explanation (the test failed on JSONDecodeError reading the body). The 10.2 s wait is also longer than a user should face.",
+     "evidence": "Evidence/cycle2-build2/console-log.txt, manual/IT-10-retest-console.txt"}
+  ],
+  "results": [
+    {"id": "ST-11", "test": "Load: 20 concurrent buyers for 5 minutes", "status": "PASS",
+     "actual": "Locust 2.32.6, 20 users (spawn 4/s), 5 min, 1,000 published listings, same laptop. 2,953 requests, 0 failures (0 %). p95: search 28 ms, open listing 24 ms, login 410 ms (bcrypt); all requests 28 ms; max 413 ms; 9.9 requests/s.",
+     "evidence": "Evidence/cycle2-build2/manual/EV-ST-11-locust_stats.csv, EV-ST-11-locust-report.html"},
+    {"id": "ST-13", "test": "Compatibility (re-check on build 2)", "status": "BLOCKED",
+     "actual": "Chrome/Chromium and Edge: pass on build 1 (no layout code change other than DEF-04); all checked pages fit at 375 px on build 2. Firefox (not installed) and a physical Android phone (none available) remain untested, so the test as planned cannot be completed.",
+     "evidence": "Evidence/manual/EV-ST-13-*, Evidence/cycle2-build2/manual/EV-RET-DEF-04-1_*"}
+  ],
+  "regression": [
+    {"id": "RT-01", "selected": "Full Pytest suite (tests_stt, 104 executions) + original project suite (tests/)", "baseline": "Cycle 1: 95 PASS, 3 FAIL", "current": "Cycle 2: 101 PASS, 3 FAIL (IT-01, RT-08, RT-09 - open DEF-03/DEF-05); original suite all passed", "status": "FAIL",
+     "notes": "No previously passing test failed (no regression). Suite is not fully green because of the two open defects."},
+    {"id": "RT-02", "selected": "ST-01 (manual UI workflow)", "baseline": "PASS (build 1)", "current": "Not repeated through the UI", "status": "NOT RUN",
+     "notes": "Not repeated in cycle 2 for lack of time. Partial cover: the same chain at API level (ST-02 to ST-05, ST-15 x20) passed on build 2, and /samples/1 was opened in the UI for the DEF-04 retest."},
+    {"id": "RT-03", "selected": "ST-02", "baseline": "1/1 PASS", "current": "1/1 PASS", "status": "PASS", "notes": "Rejection loop unaffected."},
+    {"id": "RT-04", "selected": "FT-06, FT-07, ST-06", "baseline": "3/3 PASS", "current": "3/3 PASS", "status": "PASS", "notes": "Access sweep of 35 endpoints x 6 identities unchanged."},
+    {"id": "RT-05", "selected": "UT-01 to UT-10 (incl. UT-05b, UT-10b), FT-20, FT-25", "baseline": "30/30 PASS", "current": "30/30 PASS", "status": "PASS", "notes": "Changed module services/xrf.py; existing % rules unaffected by the new ppm rule."},
+    {"id": "RT-06", "selected": "FT-31 to FT-35, IT-07, IT-08", "baseline": "7/7 PASS", "current": "7/7 PASS", "status": "PASS", "notes": "Changed module routers/public.py (dashboard); verification and publishing unaffected."}
+  ]
+}

@@ -1,0 +1,1898 @@
+[
+ {
+  "index": 0,
+  "header": [
+   "Item",
+   "Information"
+  ],
+  "rows": [
+   [
+    "Institution",
+    "ADVENTIST UNIVERSITY OF CENTRAL AFRICA (AUCA)"
+   ],
+   [
+    "Faculty / Department",
+    "Information Technology / Software Engineering"
+   ],
+   [
+    "Course",
+    "Software Testing Techniques"
+   ],
+   [
+    "Lecturer",
+    "Mr. Adonai"
+   ],
+   [
+    "Academic year / semester",
+    "2026/2027"
+   ]
+  ]
+ },
+ {
+  "index": 1,
+  "header": [
+   "Item",
+   "Information"
+  ],
+  "rows": [
+   [
+    "Student name(s)",
+    "SHEDRICKBUCAGU ELISA"
+   ],
+   [
+    "Student ID(s)",
+    "26939"
+   ],
+   [
+    "Programme / class",
+    "Software Testing Techniques"
+   ],
+   [
+    "Project title",
+    "OreConnect: AI- and IoT-powered mineral analysis, verification and trading platform"
+   ],
+   [
+    "Software version / build",
+    "OreConnect v1.0.0 (web: FastAPI API + React client); build = Git commit recorded at the start of each test cycle"
+   ],
+   [
+    "Testing period",
+    "24 November 2026 to 18 December 2026"
+   ],
+   [
+    "Test environment",
+    "Windows 11 Pro laptop, Python 3.13, PostgreSQL 17.6, Node.js 25, Chrome, Edge and Firefox (details in Appendix C)"
+   ],
+   [
+    "Lecturer / supervisor",
+    "Mr. Adonai"
+   ]
+  ]
+ },
+ {
+  "index": 2,
+  "header": [
+   "Testing level",
+   "OreConnect focus",
+   "Technique"
+  ],
+  "rows": [
+   [
+    "Unit",
+    "Python functions and classes: XRF validation, file parsing, AI classifier, report numbers, password hashing, role checks",
+    "White-box (statement, branch, condition, exception path) plus selected black-box checks"
+   ],
+   [
+    "Functional",
+    "Each sub-requirement FR-1.1 to FR-7.5, through the API and the web pages",
+    "Black-box: equivalence partitioning, boundary values, decision tables, state transition, use cases, error guessing"
+   ],
+   [
+    "Integration",
+    "API with PostgreSQL, AI service with lab workflow, IoT gateway with samples, reports with QR/PDF, marketplace with reports, React client with API",
+    "Interface, interaction and data-flow checks"
+   ],
+   [
+    "Overall system",
+    "Complete workflows from sample registration to a buyer verifying a report, plus non-functional qualities",
+    "End-to-end scenarios, usability, performance, security, compatibility, accessibility, data integrity, recovery"
+   ],
+   [
+    "Regression",
+    "Behaviour after each defect fix or change",
+    "Re-run of selected unit, functional and system tests"
+   ]
+  ]
+ },
+ {
+  "index": 3,
+  "header": [
+   "Planning item",
+   "Response"
+  ],
+  "rows": [
+   [
+    "Testing objectives",
+    "1) Verify each of the 29 sub-requirements FR-1.1 to FR-7.5. 2) Confirm the AI never approves a sample on its own (FR-4.5). 3) Confirm unregistered devices and unauthorised roles are blocked (FR-1.3, FR-5.3). 4) Confirm the full path from sample registration to buyer verification works end to end. 5) Measure performance, usability, security and compatibility against the targets in section 9."
+   ],
+   [
+    "Scope: included features / components",
+    "User and access management (FR-1), sample management (FR-2), XRF analysis (FR-3), AI-based analysis (FR-4), IoT equipment integration (FR-5), verification and reporting incl. PDF and QR (FR-6), mineral marketplace (FR-7). Components: FastAPI API, PostgreSQL database, scikit-learn classifier, MQTT/HTTP IoT gateway, React web client."
+   ],
+   [
+    "Out of scope and reasons",
+    "Password reset, notifications, audit logging, watchlists, payment processing: excluded from v1 by the SRS. Live MQTT broker on real XRF hardware: no instrument or Mosquitto broker available yet; MQTT message handling is tested through the gateway handler and HTTP ingest instead. Accuracy of the AI on real lab data: no labelled lab data yet (SRS 2.7); the classifier is tested on reference compositions. Mining licence checks: not done by v1 (SRS 2.7). The WinForms desktop app (Lab 3) is a separate project and is not covered here."
+   ],
+   [
+    "Requirements reviewed",
+    "OreConnect SRS: sections 1 to 4, FR-1.1 to FR-7.5, constraints in 2.5 (AI advisory only, no purity guarantee, hashed passwords, per-device credentials)."
+   ],
+   [
+    "Test environment and configuration",
+    "One Windows 11 laptop running the API (port 8000), the web client (port 5173) and PostgreSQL 17.6 (port 5432). Tests use a separate database oreconnect_test; manual tests use oreconnect. Full record in Appendix C."
+   ],
+   [
+    "Test data preparation",
+    "Seeded demo account per role, reference XRF compositions per mineral, valid and invalid CSV/Excel files, registered and unregistered device credentials, and bulk data for performance (section 5)."
+   ],
+   [
+    "Testing levels and techniques",
+    "Unit, functional, integration, overall system and regression, in that order (section 4). Techniques per level in section 2. Tools: Pytest (unit, functional, integration), Postman (API), Selenium (browser), coverage.py (code coverage), Locust (load)."
+   ],
+   [
+    "Roles and responsibilities",
+    "Student: plans, prepares data, executes all tests, records evidence, logs and fixes defects, retests. Lecturer: reviews this plan and the final report. One peer from class: runs the usability sessions (ST-09) as a first-time user."
+   ],
+   [
+    "Known risks and constraints",
+    "See the risk table below."
+   ],
+   [
+    "Entry criteria",
+    "See the entry and exit criteria table below."
+   ],
+   [
+    "Exit criteria",
+    "See the entry and exit criteria table below."
+   ]
+  ]
+ },
+ {
+  "index": 4,
+  "header": [
+   "Risk",
+   "Effect on testing",
+   "Mitigation"
+  ],
+  "rows": [
+   [
+    "One person writes and tests the code",
+    "Blind spots in own code",
+    "Write expected results from the SRS, not the code; peer runs usability tests"
+   ],
+   [
+    "No real XRF instrument or MQTT broker",
+    "FR-5.2 live transfer cannot be shown end to end",
+    "Test the gateway handler directly and the HTTP/file ingest; mark live-MQTT case BLOCKED if broker still unavailable"
+   ],
+   [
+    "AI trained on synthetic data",
+    "Classification accuracy on real ore unknown",
+    "Test against reference compositions; state limitation in the report"
+   ],
+   [
+    "Single laptop for load tests",
+    "Performance results reflect one machine",
+    "Record hardware and workload with every result"
+   ],
+   [
+    "Fixed course timeline",
+    "Late defects may not be fixed in time",
+    "Fix critical and major defects first; unfixed ones are formally accepted and listed"
+   ]
+  ]
+ },
+ {
+  "index": 5,
+  "header": [
+   "Entry criteria",
+   "Exit criteria"
+  ],
+  "rows": [
+   [
+    "A testable build is tagged in Git and starts without errors.",
+    "All planned tests have a recorded status (PASS, FAIL, BLOCKED or NOT RUN)."
+   ],
+   [
+    "The SRS (FR-1.1 to FR-7.5) is available and reviewed.",
+    "Every FAIL is linked to a defect record."
+   ],
+   [
+    "Test database, seeded accounts and test files are prepared.",
+    "No open critical defect; major defects fixed or formally accepted with a reason."
+   ],
+   [
+    "Test cases and expected results in this plan are reviewed.",
+    "Every requirement in Appendix B has at least one executed test."
+   ],
+   [
+    "Tools installed: Pytest, coverage.py, Postman, Selenium, Locust.",
+    "Evidence, coverage figures and limitations are documented for the final report."
+   ]
+  ]
+ },
+ {
+  "index": 6,
+  "header": [
+   "Stage",
+   "Main question for OreConnect",
+   "Output"
+  ],
+  "rows": [
+   [
+    "Unit testing",
+    "Do validation, parsing, the classifier, report numbering, hashing and role checks each work?",
+    "Unit results (UT-01 to UT-14) and coverage report"
+   ],
+   [
+    "Functional testing",
+    "Does each sub-requirement FR-1.1 to FR-7.5 behave as the SRS states?",
+    "Functional execution records (FT-01 to FT-36)"
+   ],
+   [
+    "Integration testing",
+    "Do the API, database, AI service, IoT gateway, report generator and web client work together?",
+    "Interface and interaction results (IT-01 to IT-10)"
+   ],
+   [
+    "Overall system testing",
+    "Does the complete system support real workflows and meet the quality targets?",
+    "System results (ST-01 to ST-15)"
+   ],
+   [
+    "Regression testing",
+    "Did a fix or change break behaviour that passed before?",
+    "Regression and retest records (RT-xx)"
+   ]
+  ]
+ },
+ {
+  "index": 7,
+  "header": [
+   "Data class",
+   "OreConnect test data"
+  ],
+  "rows": [
+   [
+    "Valid",
+    "One active account per role (Administrator, Lab Technician, Lab Manager, Mining Company, Buyer). Sample: client Kivu Mining Ltd, location Rutsiro, weight 2.5 kg, type Ore concentrate. Cassiterite XRF set: Sn 71.5 %, Fe 2.1 %, Si 4.0 %, Ta 3000 ppm. Listing: Cassiterite, 20 t, 71.5 %, Rutsiro, 18,500 USD/t."
+   ],
+   [
+    "Invalid",
+    "Wrong password; unknown email; element \"Xq\"; concentration \"abc\" and -3; unit \"g\"; .txt upload; corrupt .xlsx; unregistered device ID; wrong device key; Buyer token calling technician endpoints."
+   ],
+   [
+    "Boundary",
+    "Weight 0 (reject), 0.001 (accept), 100,000 (accept), 100,000.1 (reject); concentration 0 (accept), 100 % (accept), 100.01 % (reject); grade 0 and 100 (accept), -0.01 and 100.01 (reject); password 7 and 8 characters; date received = today (accept) and tomorrow (reject); AI confidence just below and above the 60 % flag."
+   ],
+   [
+    "Missing",
+    "Empty client name, empty element cell, missing unit column, missing rejection comment, listing with no linked report, enquiry under 5 characters."
+   ],
+   [
+    "Unusual",
+    "Lower-case element \"sn\" and unit \"WT%\"; duplicate element in one set; concentrations summing over 100 %; uranium 0.2 % and arsenic 1.5 % (anomaly flags); Cu/Zn ore unlike any known mineral; report number in lower case; SQL text ' OR 1=1 -- in search and verification fields; 200-row XRF file (row limit); 2 MB file (size limit)."
+   ],
+   [
+    "Volume (performance)",
+    "1,000 published listings and 5,000 samples generated by a seeding script for ST-11 and ST-12."
+   ]
+  ]
+ },
+ {
+  "index": 8,
+  "header": [
+   "Test ID",
+   "Unit / component",
+   "Input / condition",
+   "Expected result",
+   "Actual result",
+   "Status",
+   "Evidence / defect ID"
+  ],
+  "rows": [
+   [
+    "UT-01",
+    "xrf.validate_rows",
+    "Sn 71.5 %, Fe 2.1 %, Ta 3000 ppm",
+    "3 measurements returned, no error",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-02",
+    "xrf.validate_rows",
+    "Element \"Xq\"",
+    "Error \"not a known element\"",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-03",
+    "xrf.validate_rows",
+    "Concentration -1, \"abc\", \"NaN\", 100.01 %",
+    "One error each: negative, not a number, above 100 %",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-04",
+    "xrf.validate_rows",
+    "Concentration 0 ppm and 100 % (boundaries)",
+    "Both accepted",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-05",
+    "xrf.validate_rows",
+    "Empty list; duplicate \"Fe\"/\"fe\"; missing unit",
+    "Errors: no results, appears more than once, missing unit",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-06",
+    "xrf.parse_file",
+    "Valid CSV and valid .xlsx",
+    "Rows with element, concentration, unit read correctly",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-07",
+    "xrf.parse_file",
+    ".txt file; empty CSV; wrong header; corrupt .xlsx; file over 2 MB",
+    "Each raises a validation error with a clear message",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-08",
+    "classifier.predict",
+    "Reference compositions for 7 minerals",
+    "Each suggests its expected mineral",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-09",
+    "classifier.predict",
+    "Any valid composition",
+    "Confidence between 0 and 100; label \"AI-assisted\"",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-10",
+    "classifier.find_anomalies",
+    "U 0.2 %, As 1.5 %, sum 108 %, Cu/Zn ore, typical cassiterite",
+    "RADIOACTIVE, TOXIC_ELEMENT, SUM_OVER_100, UNUSUAL_PATTERN flags; no flag for typical ore",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-11",
+    "reports.new_report_number",
+    "50 calls",
+    "50 distinct numbers matching OCR-YYYY-XXXXXXXX",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-12",
+    "security.hash_password / verify_password",
+    "Correct and wrong password; malformed hash",
+    "True, False, False (no exception)",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-13",
+    "security.require_roles",
+    "Allowed role; other role; suspended account; bad token",
+    "200; 403; 401; 401",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "UT-14",
+    "reports.render_pdf",
+    "Approved report; report with no number",
+    "PDF bytes starting \"%PDF\"; ValueError",
+    "",
+    "NOT RUN",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 9,
+  "header": [
+   "Unit",
+   "Coverage type",
+   "Total items",
+   "Covered",
+   "Coverage %",
+   "Uncovered items / explanation"
+  ],
+  "rows": [
+   [
+    "services/xrf.py",
+    "Statements",
+    "",
+    "",
+    "target 95 %",
+    ""
+   ],
+   [
+    "services/xrf.py",
+    "Branches",
+    "",
+    "",
+    "target 90 %",
+    ""
+   ],
+   [
+    "services/xrf.py",
+    "Conditions",
+    "",
+    "",
+    "target: each condition in the missing-field and unit checks true and false",
+    ""
+   ],
+   [
+    "ai/classifier.py",
+    "Statements",
+    "",
+    "",
+    "target 90 %",
+    ""
+   ],
+   [
+    "ai/classifier.py",
+    "Branches",
+    "",
+    "",
+    "target 85 %",
+    ""
+   ],
+   [
+    "routers/lab.py review_report",
+    "Selected paths",
+    "4 paths: reject with comment, reject without comment, approve-accept, approve-override",
+    "",
+    "target 4 of 4",
+    ""
+   ],
+   [
+    "security.py",
+    "Exception paths",
+    "Invalid token, expired token, inactive user, wrong role",
+    "",
+    "target 4 of 4",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 10,
+  "header": [
+   "Test ID",
+   "Requirement ID",
+   "Scenario / condition (technique)",
+   "Expected result",
+   "Actual result",
+   "Status",
+   "Evidence / defect ID"
+  ],
+  "rows": [
+   [
+    "FT-01",
+    "FR-1.1",
+    "Log in with valid email and password (EP valid)",
+    "Token issued; user lands on their role's home page",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-02",
+    "FR-1.1",
+    "Wrong password; unknown email (EP invalid)",
+    "401 with the same message \"Incorrect email or password\" for both",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-03",
+    "FR-1.1",
+    "Malformed email; empty password (missing)",
+    "422 validation error; no token",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-04",
+    "FR-1.2",
+    "Sign up requesting Buyer; requesting Administrator (DT)",
+    "Buyer: Pending account with exactly one role. Administrator: refused 422",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-05",
+    "FR-1.2",
+    "Admin creates a user with role Lab Technician; with role \"Superuser\"",
+    "Active account with that one role; invalid role refused 422",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-06",
+    "FR-1.3",
+    "10 role/feature pairs that are not allowed, e.g. Buyer registers sample, Technician opens user list (DT)",
+    "Every request blocked with 403",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-07",
+    "FR-1.3",
+    "Protected request with no token; with a forged token (EG)",
+    "401; no data returned",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-08",
+    "FR-1.4",
+    "Pending user logs in, admin approves, user logs in again (STT)",
+    "First login 403 \"waiting for approval\"; after approval 200",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-09",
+    "FR-1.4",
+    "Admin suspends a logged-in user; admin tries to suspend self (STT)",
+    "User's next request 401 and login 403; self-suspension refused 400",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-10",
+    "FR-1.4",
+    "Admin changes Technician to Lab Manager",
+    "Role changes; technician-only features return 403 on the next request",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-11",
+    "FR-1.5",
+    "Open dashboard after seeding 1 approved and 1 received sample, 1 device",
+    "Counts per status, approved reports, active listings and device status match the seeded data",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-12",
+    "FR-2.1",
+    "Register sample with client, location, date, weight, type (EP valid)",
+    "201; all five fields stored as entered; status Received",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-13",
+    "FR-2.1",
+    "Empty client; weight 0, -3, \"heavy\"; date tomorrow (BVA, EP invalid)",
+    "Each refused 422 with a field message; nothing saved",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-14",
+    "FR-2.2",
+    "Register 15 samples; try to send own sample_code",
+    "15 distinct IDs in format OC-YYYY-NNNNNN; client-sent code ignored",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-15",
+    "FR-2.3",
+    "Move a sample Received to Analysed to Under Review to Approved, and another to Rejected; submit with no results; add results while Under Review (STT)",
+    "Valid transitions shown at each step; invalid ones refused 409/422",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-16",
+    "FR-3.1",
+    "Manual entry Sn 71.5 %, \"sn\" with unit \"WT%\"",
+    "Saved; symbol shown as Sn and unit as %",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-17",
+    "FR-3.2",
+    "Import valid CSV and valid .xlsx",
+    "Saved with source \"File import\" and file name",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-18",
+    "FR-3.2",
+    "Import .txt, empty CSV, wrong header, corrupt .xlsx (EG)",
+    "422 with a clear message; nothing saved",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-19",
+    "FR-3.3",
+    "Add results to sample A; list results of sample B; add results to sample 9999",
+    "Set linked only to A; B shows none; 9999 returns 404",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-20",
+    "FR-3.4",
+    "One valid row plus one row with unknown element and negative value",
+    "422 listing both errors; no row saved; status stays Received",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-21",
+    "FR-4.1",
+    "Run AI on the cassiterite sample; run AI on a sample with no results",
+    "Suggests \"Cassiterite (tin ore)\"; no results returns 409",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-22",
+    "FR-4.2",
+    "View the AI result on the sample page",
+    "Confidence shown between 0 and 100 %; candidate percentages add to about 100",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-23",
+    "FR-4.3",
+    "Run AI on U 0.2 % + As 1.5 % ore; on typical cassiterite (EG)",
+    "Radioactive and toxic flags shown; typical ore shows \"No unusual patterns\"",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-24",
+    "FR-4.4",
+    "Check AI output in API, sample page, review page and PDF",
+    "Every place shows the \"AI-assisted\" label",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-25",
+    "FR-4.5",
+    "Approve with no AI decision; override with no mineral; override with a mineral; technician tries to approve (DT)",
+    "Refused 422; refused 422; approved with manager's mineral; technician 403",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-26",
+    "FR-5.1",
+    "Admin registers XRF-LAB1-01; registers it again; Lab Manager tries",
+    "Key shown once and stored only as a hash; duplicate 409; manager 403",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-27",
+    "FR-5.2",
+    "Registered device sends JSON, uploads CSV, and sends an MQTT message",
+    "Each saved as source \"Device\" on the right sample; device \"last data\" updated",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-28",
+    "FR-5.3",
+    "Unregistered ID; wrong key; deactivated device (EP invalid)",
+    "401 for each; no results saved",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-29",
+    "FR-6.1",
+    "Manager opens review queue, approves a report, then tries to review it again",
+    "Report listed; approval succeeds; second review 409",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-30",
+    "FR-6.2",
+    "Reject with no comment, with spaces only, then with a comment",
+    "First two refused; third sets Rejected, sample returns to technician with the comment shown",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-31",
+    "FR-6.3",
+    "Approve 5 reports; open the PDF and QR of one",
+    "5 unique numbers; PDF has number, QR, data, AI label and purity disclaimer",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-32",
+    "FR-6.4",
+    "Logged out: verify a valid, a revoked and an unknown number; lower-case number; ' OR 1=1 --; scan the QR with a phone",
+    "Valid / Revoked / Not Found; lower case still Valid; SQL text Not Found; QR opens the Valid page",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-33",
+    "FR-7.1, FR-7.2",
+    "Create listing; publish with no report, an unapproved report, another company's report, a revoked report, an approved report (DT)",
+    "Listing saved as Draft; only the approved, own, valid report publishes",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-34",
+    "FR-7.3",
+    "Buyer filters by mineral, min/max grade, min/max quantity, location, and combinations; grade 500",
+    "Only matching published listings; drafts never shown; grade 500 refused 422",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-35",
+    "FR-7.4",
+    "Buyer opens the report and PDF behind a listing; opens a report not behind a published listing",
+    "Report and PDF shown; other report 404",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FT-36",
+    "FR-7.5",
+    "Buyer sends enquiry; enquiry of 2 characters; enquiry on a draft; second seller checks enquiries",
+    "Seller sees it with buyer contact; short refused 422; draft 404; other seller sees none",
+    "",
+    "NOT RUN",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 11,
+  "header": [
+   "Field",
+   "Required information"
+  ],
+  "rows": [
+   [
+    "Test case ID",
+    "FT-30"
+   ],
+   [
+    "Requirement reference",
+    "FR-6.2"
+   ],
+   [
+    "Test objective",
+    "A rejection needs a comment and returns the report to the Lab Technician."
+   ],
+   [
+    "Preconditions",
+    "Sample OC-2026-000001 is Under Review with a submitted report; Lab Manager and Lab Technician accounts active."
+   ],
+   [
+    "Test data",
+    "Comments: empty, \"   \" (spaces), \"Fe value looks wrong, re-run\"."
+   ],
+   [
+    "Numbered test steps",
+    "1. Log in as Lab Manager. 2. Open the report from the review queue. 3. Click \"Reject and return\" with an empty comment. 4. Repeat with spaces only. 5. Enter the real comment and reject. 6. Log in as Lab Technician and open the sample."
+   ],
+   [
+    "Expected result",
+    "Steps 3 and 4: rejection refused with \"Write a comment\". Step 5: report Rejected. Step 6: sample status Rejected and the comment shown at the top."
+   ],
+   [
+    "Actual result",
+    ""
+   ],
+   [
+    "Status",
+    "NOT RUN"
+   ],
+   [
+    "Evidence reference",
+    ""
+   ],
+   [
+    "Defect ID",
+    ""
+   ],
+   [
+    "Tester / date",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 12,
+  "header": [
+   "Test ID",
+   "Components / interface",
+   "Interaction tested",
+   "Test data",
+   "Expected interaction",
+   "Actual interaction",
+   "Status",
+   "Defect ID"
+  ],
+  "rows": [
+   [
+    "IT-01",
+    "API ↔ PostgreSQL",
+    "Create, read, update records inside transactions",
+    "Valid sample; sample violating weight > 0",
+    "Valid row committed; invalid write rolled back, no partial row",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "IT-02",
+    "Sample registration ↔ database IDs",
+    "20 registrations sent in parallel",
+    "20 sample payloads",
+    "20 distinct sample IDs, none missing or repeated",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "IT-03",
+    "XRF service ↔ sample",
+    "Saving results changes sample status",
+    "Cassiterite set on a Received sample",
+    "Result set linked to that sample; status becomes Analysed in the same transaction",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "IT-04",
+    "AI classifier ↔ XRF results",
+    "Classifier reads the latest result set, converts ppm to %",
+    "Si 40 %, Au 30 ppm",
+    "Suggestion stored with result_set_id of the latest set; Gold-bearing quartz",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "IT-05",
+    "IoT gateway ↔ devices ↔ samples",
+    "MQTT handler and HTTP ingest call the same device check and save path",
+    "Registered device key; unknown device",
+    "Valid message saved as Device source; unknown rejected before any database write",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "IT-06",
+    "Review workflow ↔ report generator ↔ QR",
+    "Approval triggers number, QR URL and PDF",
+    "Submitted report",
+    "Number saved once; QR encodes PUBLIC_BASE_URL/verify/number; PDF renders the same data",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "IT-07",
+    "Reports ↔ public verification",
+    "Revocation reaches the public page",
+    "Approved report, then revoked",
+    "Verify page changes from Valid to Revoked without restart",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "IT-08",
+    "Marketplace ↔ reports",
+    "Revoking a report hides its listing",
+    "Published listing on an approved report",
+    "Listing disappears from buyer search; re-publish refused",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "IT-09",
+    "React client ↔ API (auth + errors)",
+    "Token sent on each call; 401 logs out; 422 messages shown",
+    "Expired token; invalid XRF rows",
+    "Client returns to login on 401; field errors displayed under the form",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "IT-10",
+    "API ↔ database unavailable",
+    "Database stopped while API runs",
+    "Stop PostgreSQL, send a request, restart",
+    "Error response without a crash or stack trace; requests succeed again after restart",
+    "",
+    "NOT RUN",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 13,
+  "header": [
+   "Test ID",
+   "Requirement / quality area",
+   "Scenario",
+   "Environment / data",
+   "Expected result",
+   "Actual result",
+   "Status",
+   "Evidence / defect ID"
+  ],
+  "rows": [
+   [
+    "ST-01",
+    "FR-1 to FR-7 (main workflow)",
+    "Technician registers sample, imports XRF CSV, runs AI, submits; manager approves; company publishes listing; buyer searches, opens report, scans QR, sends enquiry",
+    "Chrome; 5 seeded role accounts; cassiterite CSV",
+    "Each step succeeds; same sample ID, mineral and report number seen on every page, the PDF and the verify page",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-02",
+    "FR-2.3, FR-6.2 (rejection loop)",
+    "Manager rejects with comment; technician corrects results, re-runs AI, resubmits; manager approves",
+    "Chrome; sample with a wrong Fe value",
+    "Report returns with comment; second submission approved; only the approved report gets a number",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-03",
+    "FR-5, FR-4, FR-6 (device path)",
+    "Admin registers instrument; instrument posts results; technician runs AI; manager approves",
+    "Postman as the instrument; device key",
+    "Results appear on the sample as Device source, then flow to an approved report; admin dashboard shows the device as active with its last-data time",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-04",
+    "FR-6.4, FR-7.2 (revocation)",
+    "Approved and listed report is revoked",
+    "Published listing",
+    "Verify page shows Revoked; listing hidden from buyers",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-05",
+    "FR-1.2, FR-1.4 (account lifecycle)",
+    "Sign up, wait, admin approves, use system, admin suspends",
+    "New Buyer account",
+    "Login blocked while Pending; works when Active; blocked at once when Suspended",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-06",
+    "Security: access control",
+    "Postman collection calls every endpoint with each of the 5 roles and with no token",
+    "5 tokens + none",
+    "Only roles allowed by section 2.3 of the SRS get 2xx; all others 401/403",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-07",
+    "Security: input and data protection",
+    "Enter <script>alert(1)</script> and ' OR 1=1 -- in text fields; inspect stored passwords and device keys; check response headers",
+    "Chrome + psql",
+    "Text shown as plain text, no script runs, no SQL effect; passwords and keys stored only as bcrypt hashes; X-Content-Type-Options and X-Frame-Options set",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-08",
+    "Security: public verification",
+    "Try 50 random report numbers on the public page",
+    "Logged out",
+    "All Not Found; a Valid result reveals only sample ID, mineral, type, source, date and lab",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-09",
+    "Usability",
+    "A classmate who has not seen OreConnect does 3 tasks: register a sample and import results; find a cassiterite listing above 70 %; verify a report number",
+    "Laptop, Chrome; observer notes",
+    "Each task done in 5 minutes or less with at most one hint; tester rates error messages as clear (4 or 5 of 5)",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-10",
+    "Performance: response time",
+    "Postman runner, 50 iterations each of login, sample list, listing search",
+    "1 user; 1,000 listings, 5,000 samples",
+    "95th percentile response time 1 s or less per request",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-11",
+    "Performance: load",
+    "Locust: 20 concurrent buyers searching and opening listings for 5 minutes",
+    "Same laptop; 1,000 listings",
+    "95th percentile 2 s or less; 0 % failed requests",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-12",
+    "Performance: import",
+    "Import a 200-row XRF CSV",
+    "Largest allowed file",
+    "Saved or rejected with messages within 3 s",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-13",
+    "Compatibility",
+    "Run ST-01 key pages in Chrome, Edge and Firefox (latest) on Windows 11, and Chrome on an Android phone at 375 px wide",
+    "Browsers listed in SRS 2.4",
+    "Pages display and work in each; no sideways scrolling on the phone. Safari/macOS: BLOCKED unless a Mac is available",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-14",
+    "Accessibility",
+    "Do login and sample registration with keyboard only; run Lighthouse accessibility audit on login, samples, marketplace and verify pages",
+    "Chrome DevTools",
+    "Every control reachable and usable by keyboard; every form field has a label; Lighthouse score 85 or more on each page",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "ST-15",
+    "Data integrity, reliability, recovery",
+    "Compare one record across UI, database and PDF; run the ST-01 API script 20 times in a row; restart API and PostgreSQL in the middle of a session",
+    "After ST-01",
+    "Values identical in all three places; 20 of 20 runs pass; after restart no saved data is lost and users can log in again",
+    "",
+    "NOT RUN",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 14,
+  "header": [
+   "Selection checklist item",
+   "OreConnect rule"
+  ],
+  "rows": [
+   [
+    "Tests tied to the corrected defect",
+    "The failed case and its siblings in the same requirement (e.g. all FR-3.4 cases)"
+   ],
+   [
+    "Neighbouring or dependent components",
+    "Use the integration order in section 8: a fix in a lower component re-runs the IT cases above it"
+   ],
+   [
+    "Shared services, data and interfaces",
+    "Any change to security.py, database.py or models.py re-runs FT-06, FT-07, ST-06 and IT-01"
+   ],
+   [
+    "Previously passing critical workflows",
+    "ST-01 and ST-02 after every fix"
+   ],
+   [
+    "High-risk or often-changed areas",
+    "Review and approval (FT-25, FT-29 to FT-31) and XRF validation (UT-01 to UT-05)"
+   ],
+   [
+    "Negative, boundary and error tests",
+    "The BVA and invalid cases of the changed requirement"
+   ]
+  ]
+ },
+ {
+  "index": 15,
+  "header": [
+   "Regression ID",
+   "Change / defect ref",
+   "Selected test ID",
+   "Reason selected",
+   "Baseline result",
+   "Current result",
+   "Status",
+   "Notes"
+  ],
+  "rows": [
+   [
+    "RT-01",
+    "Every change",
+    "Full Pytest suite",
+    "Fast check of all units and API behaviour",
+    "",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "RT-02",
+    "Every change",
+    "ST-01",
+    "Critical end-to-end workflow",
+    "",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "RT-03",
+    "Every change",
+    "ST-02",
+    "Rejection loop touches status, reports and AI decision",
+    "",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "RT-04",
+    "Auth / shared code",
+    "FT-06, FT-07, ST-06",
+    "Access control is shared by every feature",
+    "",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "RT-05",
+    "XRF or AI code",
+    "UT-01 to UT-10, FT-20, FT-25",
+    "Validation and AI rules feed every report",
+    "",
+    "",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "RT-06",
+    "Report or marketplace code",
+    "FT-31 to FT-35, IT-07, IT-08",
+    "Verification and publishing depend on report status",
+    "",
+    "",
+    "NOT RUN",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 16,
+  "header": [
+   "Retesting",
+   "Regression testing"
+  ],
+  "rows": [
+   [
+    "Confirms one defect is fixed by repeating its failed test.",
+    "Confirms the fix did not break anything that passed before."
+   ],
+   [
+    "Recorded on the defect form (retest result and date).",
+    "Recorded in the regression execution record above."
+   ]
+  ]
+ },
+ {
+  "index": 17,
+  "header": [
+   "Severity",
+   "Meaning for OreConnect",
+   "Example"
+  ],
+  "rows": [
+   [
+    "Critical",
+    "Blocks a main workflow, loses data, or breaks a security rule",
+    "AI approves a sample alone; Buyer can register samples; data lost on save"
+   ],
+   [
+    "Major",
+    "A requirement fails but a workaround exists",
+    "Excel import fails while CSV works"
+   ],
+   [
+    "Moderate",
+    "Wrong output in a secondary feature",
+    "Dashboard count off by one"
+   ],
+   [
+    "Minor",
+    "Cosmetic or wording issue",
+    "Misaligned label, typo in a message"
+   ]
+  ]
+ },
+ {
+  "index": 18,
+  "header": [
+   "Priority",
+   "Meaning"
+  ],
+  "rows": [
+   [
+    "High",
+    "Fix before the next test level starts"
+   ],
+   [
+    "Medium",
+    "Fix before regression (16 December)"
+   ],
+   [
+    "Low",
+    "Fix if time allows; otherwise accept and list in the report"
+   ]
+  ]
+ },
+ {
+  "index": 19,
+  "header": [
+   "Field",
+   "Details"
+  ],
+  "rows": [
+   [
+    "Defect ID and title",
+    ""
+   ],
+   [
+    "Date reported / reporter",
+    ""
+   ],
+   [
+    "Build / version",
+    ""
+   ],
+   [
+    "Environment",
+    ""
+   ],
+   [
+    "Related test case ID",
+    ""
+   ],
+   [
+    "Preconditions",
+    ""
+   ],
+   [
+    "Steps to reproduce",
+    ""
+   ],
+   [
+    "Expected result",
+    ""
+   ],
+   [
+    "Actual result",
+    ""
+   ],
+   [
+    "Severity and priority",
+    ""
+   ],
+   [
+    "Evidence location",
+    ""
+   ],
+   [
+    "Assigned to / status",
+    ""
+   ],
+   [
+    "Resolution / fix reference",
+    ""
+   ],
+   [
+    "Retest result and date",
+    ""
+   ],
+   [
+    "Regression result",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 20,
+  "header": [
+   "Evidence ID",
+   "Related test / defect",
+   "Type",
+   "Description",
+   "File name / location",
+   "Date"
+  ],
+  "rows": [
+   [
+    "EV-UT-ALL",
+    "UT-01 to UT-14",
+    "Pytest report + coverage HTML",
+    "Console output and coverage.py branch report",
+    "evidence/unit/pytest-report.txt, evidence/unit/coverage/",
+    ""
+   ],
+   [
+    "EV-FT-xx-n",
+    "FT-01 to FT-36",
+    "Screenshot / Postman result",
+    "Screen or API response at the expected-result step",
+    "evidence/functional/",
+    ""
+   ],
+   [
+    "EV-IT-xx-n",
+    "IT-01 to IT-10",
+    "Log / database query output",
+    "Request, response and database state before and after",
+    "evidence/integration/",
+    ""
+   ],
+   [
+    "EV-ST-xx-n",
+    "ST-01 to ST-15",
+    "Screen recording, Locust and Lighthouse reports",
+    "Workflow recordings and measured results with conditions",
+    "evidence/system/",
+    ""
+   ],
+   [
+    "EV-RT-xx-n",
+    "RT-01 to RT-06",
+    "Pytest report + commit ID",
+    "Results on the fixed build",
+    "evidence/regression/",
+    ""
+   ],
+   [
+    "EV-DEF-xx-n",
+    "DEF-xx",
+    "Screenshot / log",
+    "Proof of the failure and of the fix",
+    "evidence/defects/",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 21,
+  "header": [
+   "Activity",
+   "Planned",
+   "Passed",
+   "Failed",
+   "Blocked",
+   "Not run"
+  ],
+  "rows": [
+   [
+    "Unit testing",
+    "14",
+    "",
+    "",
+    "",
+    "14"
+   ],
+   [
+    "Functional testing",
+    "36",
+    "",
+    "",
+    "",
+    "36"
+   ],
+   [
+    "Integration testing",
+    "10",
+    "",
+    "",
+    "",
+    "10"
+   ],
+   [
+    "Overall system testing",
+    "15",
+    "",
+    "",
+    "",
+    "15"
+   ],
+   [
+    "Regression testing",
+    "6",
+    "",
+    "",
+    "",
+    "6"
+   ],
+   [
+    "TOTAL",
+    "81",
+    "",
+    "",
+    "",
+    "81"
+   ]
+  ]
+ },
+ {
+  "index": 22,
+  "header": [
+   "Field",
+   "Record"
+  ],
+  "rows": [
+   [
+    "Test case ID",
+    ""
+   ],
+   [
+    "Title / objective",
+    ""
+   ],
+   [
+    "Requirement reference",
+    ""
+   ],
+   [
+    "Testing level / technique",
+    ""
+   ],
+   [
+    "Preconditions",
+    ""
+   ],
+   [
+    "Test data",
+    ""
+   ],
+   [
+    "Steps (1, 2, 3...)",
+    ""
+   ],
+   [
+    "Expected result",
+    ""
+   ],
+   [
+    "Actual result",
+    ""
+   ],
+   [
+    "Status",
+    ""
+   ],
+   [
+    "Evidence reference",
+    ""
+   ],
+   [
+    "Defect reference",
+    ""
+   ],
+   [
+    "Tester / date",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 23,
+  "header": [
+   "Requirement ID",
+   "Requirement summary",
+   "Test case ID(s)",
+   "Testing level",
+   "Status",
+   "Defect ID(s)"
+  ],
+  "rows": [
+   [
+    "FR-1.1",
+    "Log in with email and password",
+    "UT-12, FT-01, FT-02, FT-03, ST-05",
+    "Unit, Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-1.2",
+    "Exactly one role per user",
+    "FT-04, FT-05, ST-05",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-1.3",
+    "Block roles not allowed a feature",
+    "UT-13, FT-06, FT-07, IT-09, ST-06",
+    "Unit, Functional, Integration, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-1.4",
+    "Admin approves, suspends, changes roles",
+    "FT-08, FT-09, FT-10, ST-05",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-1.5",
+    "Admin dashboard",
+    "FT-11, ST-03",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-2.1",
+    "Register a sample with its details",
+    "FT-12, FT-13, ST-01, ST-09",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-2.2",
+    "Unique sample ID",
+    "FT-14, IT-02",
+    "Functional, Integration",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-2.3",
+    "Track sample status",
+    "FT-15, IT-03, ST-02",
+    "Functional, Integration, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-3.1",
+    "Enter XRF results manually",
+    "FT-16, ST-09",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-3.2",
+    "Import XRF results from CSV or Excel",
+    "UT-06, UT-07, FT-17, FT-18, ST-12",
+    "Unit, Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-3.3",
+    "Link each result set to one sample",
+    "FT-19, IT-03",
+    "Functional, Integration",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-3.4",
+    "Validate XRF data before saving",
+    "UT-01 to UT-05, FT-20",
+    "Unit, Functional",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-4.1",
+    "Suggest a mineral classification",
+    "UT-08, FT-21, IT-04",
+    "Unit, Functional, Integration",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-4.2",
+    "Show a 0 to 100 % confidence",
+    "UT-09, FT-22",
+    "Unit, Functional",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-4.3",
+    "Flag unusual patterns",
+    "UT-10, FT-23",
+    "Unit, Functional",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-4.4",
+    "Label AI output \"AI-assisted\"",
+    "UT-09, FT-24",
+    "Unit, Functional",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-4.5",
+    "AI never approves alone",
+    "FT-25, ST-02",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-5.1",
+    "Register an instrument with its own credentials",
+    "FT-26, ST-03",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-5.2",
+    "Receive data via MQTT or file",
+    "FT-27, IT-05, ST-03",
+    "Functional, Integration, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-5.3",
+    "Reject unregistered devices",
+    "FT-28, IT-05",
+    "Functional, Integration",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-6.1",
+    "Manager approves or rejects reports",
+    "FT-29, ST-01",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-6.2",
+    "Comment required on rejection",
+    "FT-30, ST-02",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-6.3",
+    "Report number and QR on approval",
+    "UT-11, UT-14, FT-31, IT-06",
+    "Unit, Functional, Integration",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-6.4",
+    "Public verification page",
+    "FT-32, IT-07, ST-04, ST-08",
+    "Functional, Integration, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-7.1",
+    "Mining company creates a listing",
+    "FT-33, ST-01",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-7.2",
+    "Publish only with an approved report",
+    "FT-33, IT-08, ST-04",
+    "Functional, Integration, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-7.3",
+    "Buyers search and filter listings",
+    "FT-34, ST-10, ST-11",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-7.4",
+    "Buyers view the report behind a listing",
+    "FT-35, ST-01",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ],
+   [
+    "FR-7.5",
+    "Buyers send an enquiry",
+    "FT-36, ST-01",
+    "Functional, System",
+    "NOT RUN",
+    ""
+   ]
+  ]
+ },
+ {
+  "index": 24,
+  "header": [
+   "Item",
+   "Details"
+  ],
+  "rows": [
+   [
+    "Environment / purpose",
+    "Local test environment for all levels; separate test database for automated tests"
+   ],
+   [
+    "Hardware / device",
+    "Student's Windows laptop; Android phone for ST-13"
+   ],
+   [
+    "Operating system / version",
+    "Windows 11 Pro, build 10.0.26200"
+   ],
+   [
+    "Browser / runtime / platform",
+    "Chrome, Edge, Firefox (latest at test time); Python 3.13.5; Node.js 25.8; FastAPI 0.115; React 18.3 with Vite 5.4"
+   ],
+   [
+    "Application build / version",
+    "OreConnect v1.0.0; Git commit recorded at the start of each test level"
+   ],
+   [
+    "Database / data configuration",
+    "PostgreSQL 17.6 on localhost:5432; oreconnect for manual tests, oreconnect_test for Pytest (emptied between tests); seeding script for 1,000 listings and 5,000 samples"
+   ],
+   [
+    "Network conditions",
+    "Local loopback; mobile tests on home Wi-Fi; Chrome DevTools \"Fast 4G\" throttling for ST-13 phone checks"
+   ],
+   [
+    "Accounts / roles",
+    "One seeded account per role: Administrator, Lab Technician, Lab Manager, Mining Company, Buyer (passwords kept outside this document)"
+   ],
+   [
+    "Configuration notes",
+    "API on port 8000, web client on 5173; MQTT disabled unless a Mosquitto broker is installed; tools: Pytest 8.3, coverage.py, Postman, Selenium, Locust, Lighthouse"
+   ],
+   [
+    "Known limitations",
+    "No real XRF instrument or MQTT broker; AI trained on synthetic reference data; one machine for load tests; no Mac for Safari"
+   ]
+  ]
+ }
+]

@@ -57,9 +57,9 @@
                     {
                         "id":  "ST-11",
                         "test":  "Load: 20 concurrent buyers for 5 minutes",
-                        "status":  "PASS",
-                        "actual":  "Locust 2.32.6, 20 users (spawn 4/s), 5 min, API on 127.0.0.1:8100 with 1,000 published listings, same laptop. 2046 requests, 0 failures (0 %). p95: search 44 ms, open listing 35 ms, login 520 ms (bcrypt), all requests 45 ms; throughput 9.9 req/s.",
-                        "evidence":  "Evidence/manual/EV-ST-11-locust_stats.csv, EV-ST-11-locust-report.html"
+                        "status":  "NOT RUN",
+                        "actual":  "Attempt on Build 1 was invalid and is not counted: the tester stopped the API before the 5-minute run ended, which caused 450 connection-refused errors unrelated to the product. ST-11 was executed on Build 2 (see manual-cycle2.json).",
+                        "evidence":  "Evidence/manual/invalid-run-ST-11-attempt1/WHY-INVALID.txt"
                     }
                 ]
 }
