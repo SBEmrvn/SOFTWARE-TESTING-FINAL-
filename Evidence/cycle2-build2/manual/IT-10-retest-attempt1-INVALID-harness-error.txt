@@ -1,0 +1,29 @@
+﻿powershell : Unable to find type [System.Net.Http.HttpClient].
+At line:1 char:368
++ ... tch {} } }; powershell -ExecutionPolicy Bypass -File "C:\Users\PAVILI ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to find ...tp.HttpClient].:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+At C:\Users\PAVILION\AppData\Local\Temp\claude\s\707901540202\scratchpad\it10-retest.ps1:4 char:11
++ $client = [System.Net.Http.HttpClient]::new(); $client.Timeout = [Tim ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.Http.HttpClient:TypeName) [], RuntimeException
+    + FullyQualifiedErrorId : TypeNotFound
+ 
+The property 'Timeout' cannot be found on this object. Verify that the property exists and can be set.
+At C:\Users\PAVILION\AppData\Local\Temp\claude\s\707901540202\scratchpad\it10-retest.ps1:4 char:48
++ ... ttp.HttpClient]::new(); $client.Timeout = [TimeSpan]::FromSeconds(20)
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : PropertyNotFound
+ 
+1 before: no response after 0.0 s ()
+2 database stopped at 14:44:27
+3 during outage: no response after 0.0 s ()
+4 API process alive: True
+5 database start requested at 14:44:29
+6 immediately after start: no response after 0.0 s ()
+7 five seconds later: no response after 0.0 s ()
+
+NOTE: invalid attempt - the test script did not load System.Net.Http, so no request was sent. Not counted. Repeated as attempt 2.

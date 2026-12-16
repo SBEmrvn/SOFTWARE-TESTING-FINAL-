@@ -1,0 +1,1 @@
+ST-11 attempt 1 (Build 1, 13 Dec 2026) is invalid: the tester stopped the API on port 8100 before the 5-minute Locust run had finished. The 450 ConnectionRefusedError entries in the final report were caused by that, not by the application. The run was repeated on Build 2 (see EV-ST-11-locust-*).

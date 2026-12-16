@@ -1,0 +1,3 @@
+﻿........................................................................ [ 53%]
+..............................................................           [100%]
+- generated xml file: C:\Users\PAVILION\Desktop\FINAL EXAM\SOFTTECH\Evidence\cycle2-build2\junit-original-suite.xml -
