@@ -1,3 +1,0 @@
-Method,Name,Error,Occurrences
-GET,GET /api/listings (search),"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",337
-GET,GET /api/listings/{id},"ConnectionRefusedError(10061, '[WinError 10061] No connection could be made because the target machine actively refused it.')",113
